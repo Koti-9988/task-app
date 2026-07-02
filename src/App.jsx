@@ -1,11 +1,38 @@
 import React, { useState, useEffect } from "react";
 import "./App.css";
+// import { MessageContext } from "./MessageContext";
+import TaskDashboard from "./TaskDashaboard";
+import { useThemeStore } from "./store/themeStore";
+
+import Chat from "./chat";
+
+
+import Navbar from "./components/navbar";
+import Api from "./Api";
+
+import Profile from "./Profile";
+
+import UserView from "./dashboard/user";
+import ManagerView from "./dashboard/manager";
+import AdminView from "./dashboard/admin";
+import { data } from "react-router-dom";
+
+import Modal from "./Modal";
+import Button from "./button";
+import Table from "./Table";
+
+import Card from "./card";
+
+import Chart from "./chart";
 
 function App() {
   const [tasks, setTasks] = useState([]);
   const [taskText, setTaskText] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [filter, setFilter] = useState("all");
+
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -67,9 +94,188 @@ function App() {
     return true;
   });
 
+
+  // const Message="Hello, Welcome to Task Management Dashboard";
+
+  // const user={
+  //   name:"raju",
+  //   city:"vijayawada"
+  // }
+
+  //    const user = [
+  //        {
+  //   role: "Admin",
+  //   permissions: [
+  //     "CREATE_USER",
+  //     "EDIT_USER",
+  //     "DELETE_USER"
+  //   ]
+  // },
+
+  //     {
+  //   role: "Manager",
+  //   permissions: [
+  //    "VIEW_USERS",
+  //     "APPROVE_REQUESTS"
+  //   ],
+
+  // },
+
+  //    {
+  //   role: "Manager",
+  //   permissions: [
+  //    "VIEW_PROFILE"
+  //   ],
+
+  // },]
+  // role: ["User","Admin","Manager"]
+
+  const user = {
+    role: "Admin"
+  }
+
+
+  // const hasPermission = permission =>
+  //   user.permissions.includes(permission);
+
+  //  const data=localStorage.setItem("role", data.role);
+  //  const data=localStorage.getItem("role",data.role);
+
+  if (loading) {
+
+    return "Loading.......";
+
+    setLoading(true);
+
+  }
+
+ 
+
+ const [darkMode, setDarkMode] = useState(false);
+
+  const toggleTheme = () => {
+    setDarkMode(!darkMode);
+  };
+
   return (
-    <div className="container">
-      <h1>Task Manager</h1>
+    <div className="container" className={darkMode ? "app dark" : "app"}>
+
+
+      <div>
+        <div >
+      
+      {/* <p>Current theme: {darkMode ? "Dark" : "Light"}</p> */}
+
+      <button onClick={toggleTheme}>
+        Theme
+      </button>
+    </div>
+      </div>
+
+      
+      <div>
+{/* 
+        <div>
+
+          <Chat />
+
+        </div> */}
+       
+        
+        {/* {
+  open && (
+    <div className="modal">
+      Employee Form
+    </div>
+  )
+} */}
+
+
+
+        {/* <button className="modal-btn" onClick={() => setOpen(true)}>
+          Add Employee
+        </button> */}
+
+
+
+        {/* <Modal
+          isOpen={open}
+          onClose={() => setOpen(false)}
+        >
+         <Api />
+
+        </Modal> */}
+
+      </div>
+
+      <div className="navbar">
+
+
+        <Navbar />
+        <br/>
+        <br/>
+
+        {/* <Button  text="Save"
+        color="green"
+        onClick={() => alert("Saved")} />
+
+         <Button
+        text="Delete"
+        color="red"
+        onClick={() => alert("Deleted")}
+      /> */}
+
+
+      {/* <Card title="International Yoga Event 2026" description="upcoming International Yoga Event held on 25th June 2026 at Mahatma Gandhi international stadium in hyderabad and event organized by NSS " /> */}
+
+
+      </div>
+
+      <div>
+
+
+        {/* {
+        user.permissions === "DELETE_USER" && (
+              <div> <h1>you can access delete permission </h1></div>
+           )
+        }
+         {
+          user.permissions === "APPROVE_REQUESTS" && (
+           <div> <h1>you can Approve Request permission </h1></div>
+           )
+        } */}
+
+
+
+
+        {/* {user.role === "Admin" && (
+          <AdminView />
+        )}
+
+        {user.role === "User" && (
+          <UserView />
+        )}
+
+        {user.role === "Manager" && (
+          <ManagerView />
+        )}
+         */}
+      </div>
+
+
+
+
+      {/*        
+        <MessageContext.Provider value={user}>
+          <TaskDashboard />
+          <Profile />
+
+        </MessageContext.Provider> */}
+
+      {/* <TaskDashboard /> */}
+
+
+      {/* <h1>Task Manager</h1> */}
 
       <div className="input-section">
         <input
@@ -135,7 +341,25 @@ function App() {
           </li>
         ))}
       </ul>
+
+
+      <div className="api-calling">
+        <Api />
+
+      </div>
+{/* 
+      <div className="chart-data">
+
+        <Chart />
+
+
+      </div> */}
+
     </div>
+
+
+
+
   );
 }
 
