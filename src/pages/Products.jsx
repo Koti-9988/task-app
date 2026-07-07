@@ -2,14 +2,15 @@ import React from "react";
 
 function Products(){
 
-    const title="this is Products component";
+    const title="Offered Service";
 
     return(
         <>
         
-        <div>
+        <div className="container">
 
-            <h1>{title}</h1>
+            <h1 className="title">{title}</h1>
+
         </div>
         
         </>

@@ -1,15 +1,16 @@
 import React from "react";
 
+
 function Home(){
 
-    const title="this is Home component Page";
+    const title="Welcome to Task Manager App";
 
     return(
         <>
         
-        <div>
+        <div className="container">
 
-            <h1>{title}</h1>
+            <h2 className="title">{title}</h2>
         </div>
         
         </>

@@ -24,10 +24,48 @@ import Table from "./Table";
 import Card from "./card";
 
 import Chart from "./chart";
+import { FaSun, FaMoon, FaTrash, FaEdit, FaPlus } from "react-icons/fa";
+
+
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState([
+{
+      "id": 1,
+      "text": "Learn React",
+      "status": "Pending",
+      "dueDate": "2026-07-09"
+    },
+    {
+      "id": 2,
+      "text": "Build Login Page",
+      "status": "Completed",
+      "dueDate": "2026-06-16"
+    },
+    {
+      "id": 3,
+      "text": "API Integration",
+      "status": "In Progress",
+      "dueDate": "2026-05-02"
+    },
+    {
+      "id": 4,
+      "text": "Redux Toolkit",
+      "status": "Pending",
+      "dueDate": "2026-04-12"
+    },
+    {
+      "id": 5,
+      "text": "Deploy App",
+      "status": "Completed",
+      "dueDate": "2026-02-03"
+    }
+  ]);
+
+
   const [taskText, setTaskText] = useState("");
+   const [taskStatu, setTaskStatu] = useState("");
+   const [taskDuedate, setTaskDuedate] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [filter, setFilter] = useState("all");
 
@@ -52,7 +90,7 @@ function App() {
       setTasks(
         tasks.map((task) =>
           task.id === editingId
-            ? { ...task, text: taskText }
+            ? { ...task, text: taskText, status:taskStatu,dueDate:taskDuedate}
             : task
         )
       );
@@ -61,6 +99,8 @@ function App() {
       const newTask = {
         id: Date.now(),
         text: taskText,
+        status:taskStatu,
+        dueDate:taskDuedate,
         completed: false,
       };
       setTasks([...tasks, newTask]);
@@ -70,7 +110,17 @@ function App() {
   };
 
   const deleteTask = (id) => {
+
+     const confirmDelete = window.confirm(
+    "Are you sure you want to delete this task?"
+  );
+
+  if (!confirmDelete) return;
+
     setTasks(tasks.filter((task) => task.id !== id));
+
+    alert("Task deleted successfully");
+
   };
 
   const toggleTask = (id) => {
@@ -85,6 +135,8 @@ function App() {
 
   const editTask = (task) => {
     setTaskText(task.text);
+    setTaskStatu(task.status);
+    setTaskDuedate(task.dueDate);
     setEditingId(task.id);
   };
 
@@ -93,53 +145,6 @@ function App() {
     if (filter === "completed") return task.completed;
     return true;
   });
-
-
-  // const Message="Hello, Welcome to Task Management Dashboard";
-
-  // const user={
-  //   name:"raju",
-  //   city:"vijayawada"
-  // }
-
-  //    const user = [
-  //        {
-  //   role: "Admin",
-  //   permissions: [
-  //     "CREATE_USER",
-  //     "EDIT_USER",
-  //     "DELETE_USER"
-  //   ]
-  // },
-
-  //     {
-  //   role: "Manager",
-  //   permissions: [
-  //    "VIEW_USERS",
-  //     "APPROVE_REQUESTS"
-  //   ],
-
-  // },
-
-  //    {
-  //   role: "Manager",
-  //   permissions: [
-  //    "VIEW_PROFILE"
-  //   ],
-
-  // },]
-  // role: ["User","Admin","Manager"]
-
-  const user = {
-    role: "Admin"
-  }
-
-
-  // const hasPermission = permission =>
-  //   user.permissions.includes(permission);
-
-  //  const data=localStorage.setItem("role", data.role);
-  //  const data=localStorage.getItem("role",data.role);
 
   if (loading) {
 
@@ -157,125 +162,88 @@ function App() {
     setDarkMode(!darkMode);
   };
 
+
+const totalTasks=tasks.length;
+
+  const pendingTasks = tasks.filter(
+    (task) => task.status === "Pending"
+  ).length;
+
+  const progressTasks = tasks.filter(
+    (task) => task.status === "In Progress"
+  ).length;
+
+  const completedTasks = tasks.filter(
+    (task) => task.status === "Completed"
+  ).length;
+
+  
+
+
   return (
     <div className="container" className={darkMode ? "app dark" : "app"}>
 
 
-      <div>
-        <div >
+     
+
+    
       
-      {/* <p>Current theme: {darkMode ? "Dark" : "Light"}</p> */}
-
-      <button onClick={toggleTheme}>
-        Theme
-      </button>
-    </div>
-      </div>
-
-      
-      <div>
-{/* 
-        <div>
-
-          <Chat />
-
-        </div> */}
-       
-        
-        {/* {
-  open && (
-    <div className="modal">
-      Employee Form
-    </div>
-  )
-} */}
-
-
-
-        {/* <button className="modal-btn" onClick={() => setOpen(true)}>
-          Add Employee
-        </button> */}
-
-
-
-        {/* <Modal
-          isOpen={open}
-          onClose={() => setOpen(false)}
-        >
-         <Api />
-
-        </Modal> */}
-
-      </div>
+     
 
       <div className="navbar">
 
 
         <Navbar />
-        <br/>
-        <br/>
-
-        {/* <Button  text="Save"
-        color="green"
-        onClick={() => alert("Saved")} />
-
-         <Button
-        text="Delete"
-        color="red"
-        onClick={() => alert("Deleted")}
-      /> */}
-
-
-      {/* <Card title="International Yoga Event 2026" description="upcoming International Yoga Event held on 25th June 2026 at Mahatma Gandhi international stadium in hyderabad and event organized by NSS " /> */}
-
+      
 
       </div>
 
-      <div>
+      <br/>
+
+       <div className="theme-toggles">
+    
+      {/* <p>Current theme: {darkMode ? "Dark" : "Light"}</p> */}
+
+      <button onClick={toggleTheme}>
+       <FaMoon />
+      </button>
+ 
+      </div>
+     
+
+        <div className="dashboard">
 
 
-        {/* {
-        user.permissions === "DELETE_USER" && (
-              <div> <h1>you can access delete permission </h1></div>
-           )
-        }
-         {
-          user.permissions === "APPROVE_REQUESTS" && (
-           <div> <h1>you can Approve Request permission </h1></div>
-           )
-        } */}
+      <div className="stats-container">
 
+        <div className="card total">
+          <h3>Total Tasks</h3>
+          <h1>{totalTasks}</h1>
+        </div>
 
+        <div className="card pending">
+          <h3> Pending</h3>
+          <h1>{pendingTasks}</h1>
+        </div>
 
+        <div className="card progress">
+          <h3>In Progress</h3>
+          <h1>{progressTasks}</h1>
+        </div>
 
-        {/* {user.role === "Admin" && (
-          <AdminView />
-        )}
+        <div className="card completed">
+          <h3>  Completed</h3>
+          <h1>{completedTasks}</h1>
+        </div>
 
-        {user.role === "User" && (
-          <UserView />
-        )}
-
-        {user.role === "Manager" && (
-          <ManagerView />
-        )}
-         */}
       </div>
 
+       </div>
+
+       <br>
+       </br>
 
 
-
-      {/*        
-        <MessageContext.Provider value={user}>
-          <TaskDashboard />
-          <Profile />
-
-        </MessageContext.Provider> */}
-
-      {/* <TaskDashboard /> */}
-
-
-      {/* <h1>Task Manager</h1> */}
 
       <div className="input-section">
         <input
@@ -284,9 +252,28 @@ function App() {
           value={taskText}
           onChange={(e) => setTaskText(e.target.value)}
         />
+        
+           <input
+            type="date"
+            
+            name="dueDate"
+            value={taskDuedate}
+            onChange={(e) => setTaskDuedate(e.target.value)}
+          />
+
+           <select
+            name="status"
+            value={taskStatu}
+            onChange={(e) => setTaskStatu(e.target.value)}
+          >
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+
 
         <button onClick={addTask}>
-          {editingId ? "Update" : "Add"}
+          {editingId ? <FaEdit /> : <FaPlus /> }
         </button>
       </div>
 
@@ -320,43 +307,48 @@ function App() {
                 }
               >
                 {task.text}
+                
               </span>
+             
+
             </div>
 
-            <div className="actions">
+            <div className="action">
+
+                {task.status}
+             
+            </div>
+
+            <div className="action">
+
+                {task.dueDate}
+             
+            </div>
+           
+
+            { <div className="actions">
               <button
                 className="edit"
                 onClick={() => editTask(task)}
               >
-                Edit
+               <FaEdit /> Edit
               </button>
 
               <button
                 className="delete"
                 onClick={() => deleteTask(task.id)}
               >
-                Delete
+                <FaTrash /> Delete
               </button>
-            </div>
+            </div> }
+
           </li>
         ))}
       </ul>
 
 
-      <div className="api-calling">
-        <Api />
-
-      </div>
-{/* 
-      <div className="chart-data">
-
-        <Chart />
-
-
-      </div> */}
 
     </div>
-
 
 
 
